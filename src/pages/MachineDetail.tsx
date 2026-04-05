@@ -1,10 +1,11 @@
 import { Link, useParams } from "react-router-dom";
 import { StatusBadge } from "../components/StatusBadge";
-import { machines, transactions } from "../data/demo";
-import { formatDateTime, formatRub } from "../lib/format";
-import { PAYMENT_LABELS, PRODUCT } from "../lib/types";
-import { countByPaymentMethod, filterTransactionsByPeriod } from "../lib/stats";
+import { PageHeader } from "../components/PageHeader";
 import { PaymentBar } from "../components/PaymentBar";
+import { machines, products, transactions } from "../data/demo";
+import { formatDateTime, formatRub } from "../lib/format";
+import { PAYMENT_LABELS } from "../lib/types";
+import { countByPaymentMethod, filterTransactionsByPeriod } from "../lib/stats";
 
 export function MachineDetail() {
   const { id } = useParams();
@@ -12,10 +13,13 @@ export function MachineDetail() {
 
   if (!m) {
     return (
-      <div className="rounded-xl border border-amber-200 bg-amber-50 p-6 text-amber-900">
-        <p className="font-medium">Автомат не найден.</p>
-        <Link to="/machines" className="mt-2 inline-block text-sm text-sky-800 underline">
-          К списку автоматов
+      <div className="surface-card border-amber-200/80 bg-amber-50/90 p-8 text-amber-950">
+        <p className="font-display text-lg font-semibold">Автомат не найден</p>
+        <Link
+          to="/machines"
+          className="mt-4 inline-flex text-sm font-semibold text-teal-800 underline-offset-4 hover:underline"
+        >
+          ← К списку автоматов
         </Link>
       </div>
     );
@@ -26,85 +30,98 @@ export function MachineDetail() {
   const byPay = countByPaymentMethod(weekTx);
   const payTotal = weekTx.reduce((s, t) => s + t.amount, 0);
   const pct = Math.round((m.tankLiters / m.tankCapacityLiters) * 100);
+  const product = products.find((p) => p.id === m.productId);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <Link to="/machines" className="text-sm font-medium text-sky-700 hover:text-sky-900">
+          <Link
+            to="/machines"
+            className="text-sm font-semibold text-teal-700 transition-colors hover:text-teal-900"
+          >
             ← Все автоматы
           </Link>
-          <h1 className="mt-2 text-2xl font-semibold text-slate-900">{m.name}</h1>
-          <p className="mt-1 text-sm text-slate-600">{m.address}</p>
-          <p className="mt-2 text-xs text-slate-500">
-            Продукт: {PRODUCT.name} ({PRODUCT.unit})
+          <PageHeader title={m.name} subtitle={m.address} />
+          <p className="mt-2 text-xs font-medium uppercase tracking-wider text-slate-400">
+            Продукт: {product ? `${product.name} (${product.unit})` : m.productId}
           </p>
         </div>
         <StatusBadge status={m.status} />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <div className="text-xs font-medium uppercase text-slate-500">Бак</div>
-          <div className="mt-2 text-xl font-semibold text-slate-900">
+      <div className="grid gap-5 md:grid-cols-3">
+        <div className="surface-card p-5">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">Бак</div>
+          <div className="mt-2 font-display text-2xl font-semibold text-slate-900">
             {m.tankLiters} / {m.tankCapacityLiters} л
           </div>
-          <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100">
-            <div className="h-full bg-sky-500" style={{ width: `${pct}%` }} />
+          <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-100 ring-1 ring-slate-900/5">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-teal-500 to-cyan-400"
+              style={{ width: `${pct}%` }}
+            />
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <div className="text-xs font-medium uppercase text-slate-500">Цена за литр</div>
-          <div className="mt-2 text-xl font-semibold text-slate-900">{formatRub(m.pricePerLiter)}</div>
+        <div className="surface-card p-5">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">Цена за литр</div>
+          <div className="mt-2 font-display text-2xl font-semibold text-slate-900">{formatRub(m.pricePerLiter)}</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <div className="text-xs font-medium uppercase text-slate-500">Последний heartbeat</div>
+        <div className="surface-card p-5">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+            Последний heartbeat
+          </div>
           <div className="mt-2 text-lg font-semibold text-slate-900">{formatDateTime(m.lastHeartbeat)}</div>
         </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-semibold text-slate-900">Оплаты за 7 дней</h2>
-          <div className="mt-4">
+        <div className="surface-card p-6 lg:p-7">
+          <h2 className="font-display text-xl font-semibold text-slate-900">Оплаты за 7 дней</h2>
+          <div className="mt-6">
             <PaymentBar byMethod={byPay} total={payTotal} />
           </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-semibold text-slate-900">Сводка</h2>
-          <ul className="mt-4 space-y-2 text-sm text-slate-700">
-            <li>
-              Операций за 7 дней: <strong>{weekTx.length}</strong>
+        <div className="surface-card p-6 lg:p-7">
+          <h2 className="font-display text-xl font-semibold text-slate-900">Сводка</h2>
+          <ul className="mt-6 space-y-3 text-sm text-slate-700">
+            <li className="flex justify-between border-b border-slate-100 pb-3">
+              <span className="text-slate-500">Операций за 7 дней</span>
+              <strong className="tabular-nums text-slate-900">{weekTx.length}</strong>
             </li>
-            <li>
-              Выручка за 7 дней: <strong>{formatRub(payTotal)}</strong>
+            <li className="flex justify-between border-b border-slate-100 pb-3">
+              <span className="text-slate-500">Выручка за 7 дней</span>
+              <strong className="tabular-nums text-slate-900">{formatRub(payTotal)}</strong>
             </li>
-            <li>
-              Всего операций в демо: <strong>{txs.length}</strong>
+            <li className="flex justify-between pt-1">
+              <span className="text-slate-500">Всего в демо</span>
+              <strong className="tabular-nums text-slate-900">{txs.length}</strong>
             </li>
           </ul>
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h2 className="text-lg font-semibold text-slate-900">История транзакций</h2>
-        <div className="mt-4 overflow-x-auto">
+      <div className="surface-card p-6 lg:p-7">
+        <h2 className="font-display text-xl font-semibold text-slate-900">История транзакций</h2>
+        <div className="surface-table-wrap mt-6">
           <table className="w-full min-w-[640px] text-left text-sm">
-            <thead>
-              <tr className="border-b border-slate-200 text-slate-500">
-                <th className="pb-2 font-medium">Время</th>
-                <th className="pb-2 font-medium">Литры</th>
-                <th className="pb-2 font-medium">Сумма</th>
-                <th className="pb-2 font-medium">Оплата</th>
+            <thead className="table-head text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <tr>
+                <th className="px-5 py-3.5">Время</th>
+                <th className="px-5 py-3.5">Литры</th>
+                <th className="px-5 py-3.5 text-right">Сумма</th>
+                <th className="px-5 py-3.5">Оплата</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-slate-100 bg-white">
               {txs.slice(0, 20).map((t) => (
-                <tr key={t.id} className="border-b border-slate-100 last:border-0">
-                  <td className="py-2">{formatDateTime(t.at)}</td>
-                  <td className="py-2">{t.liters}</td>
-                  <td className="py-2 font-medium">{formatRub(t.amount)}</td>
-                  <td className="py-2 text-slate-700">
+                <tr key={t.id} className="transition-colors hover:bg-slate-50/80">
+                  <td className="px-5 py-3.5 text-slate-600">{formatDateTime(t.at)}</td>
+                  <td className="px-5 py-3.5 tabular-nums text-slate-800">{t.liters}</td>
+                  <td className="px-5 py-3.5 text-right font-semibold tabular-nums text-slate-900">
+                    {formatRub(t.amount)}
+                  </td>
+                  <td className="px-5 py-3.5 text-slate-700">
                     {PAYMENT_LABELS[t.paymentMethod]}
                     {t.clientCardMask ? ` · ${t.clientCardMask}` : ""}
                     {t.qrProvider ? ` · ${t.qrProvider}` : ""}

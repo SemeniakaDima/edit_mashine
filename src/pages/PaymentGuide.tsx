@@ -1,3 +1,4 @@
+import { PageHeader } from "../components/PageHeader";
 import { PAYMENT_LABELS, type PaymentMethod } from "../lib/types";
 
 const details: Record<PaymentMethod, string> = {
@@ -13,26 +14,37 @@ const details: Record<PaymentMethod, string> = {
     "Оплата по динамическому QR (СБП, агрегатор). Клиент сканирует код в приложении банка; статус приходит на автомат по API.",
 };
 
-export function PaymentGuide() {
-  const order: PaymentMethod[] = ["bills", "coins", "client_card", "terminal", "qr"];
+const order: PaymentMethod[] = ["bills", "coins", "client_card", "terminal", "qr"];
 
+const stepGradients = [
+  "from-teal-500 to-emerald-400",
+  "from-cyan-500 to-sky-400",
+  "from-indigo-500 to-violet-400",
+  "from-violet-500 to-fuchsia-400",
+  "from-orange-500 to-amber-400",
+] as const;
+
+export function PaymentGuide() {
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold text-slate-900">Способы оплаты</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Краткий справочник для оператора: как работает каждый канал на вендинге привозной воды.
-        </p>
-      </div>
+    <div className="space-y-8">
+      <PageHeader
+        title="Способы оплаты"
+        subtitle="Справочник для оператора: как устроен каждый канал на линии привозной воды."
+      />
 
       <ul className="space-y-4">
-        {order.map((key) => (
-          <li
-            key={key}
-            className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
-          >
-            <h2 className="text-lg font-semibold text-slate-900">{PAYMENT_LABELS[key]}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">{details[key]}</p>
+        {order.map((key, i) => (
+          <li key={key} className="surface-card flex gap-5 p-6 lg:p-7">
+            <div
+              className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-lg font-display font-semibold text-white shadow-lg shadow-slate-900/10 ${stepGradients[i]}`}
+              aria-hidden
+            >
+              {i + 1}
+            </div>
+            <div className="min-w-0 flex-1">
+              <h2 className="font-display text-xl font-semibold text-slate-900">{PAYMENT_LABELS[key]}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{details[key]}</p>
+            </div>
           </li>
         ))}
       </ul>
