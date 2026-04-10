@@ -2,8 +2,8 @@ import type { MachineStatus } from "../lib/types";
 import { MACHINE_STATUS_LABELS } from "../lib/types";
 
 const styles: Record<MachineStatus, string> = {
-  online: "bg-emerald-500/10 text-emerald-800 ring-emerald-500/25",
-  offline: "bg-slate-100 text-slate-600 ring-slate-400/20",
+  online: "bg-emerald-500/10 text-emerald-900 ring-emerald-500/25",
+  offline: "bg-zinc-100 text-zinc-600 ring-zinc-300/40",
   maintenance: "bg-amber-500/10 text-amber-900 ring-amber-500/25",
 };
 
@@ -15,9 +15,9 @@ export function StatusBadge({ status }: { status: MachineStatus }) {
       <span
         className={`mr-1.5 h-1.5 w-1.5 rounded-full ${
           status === "online"
-            ? "bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.8)]"
+            ? "live-pulse bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.55)]"
             : status === "offline"
-              ? "bg-slate-400"
+              ? "bg-zinc-400"
               : "bg-amber-500"
         }`}
         aria-hidden

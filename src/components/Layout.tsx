@@ -29,12 +29,12 @@ function DropletIcon({ className }: { className?: string }) {
       <path
         d="M16 10c2.8 3.1 5 6.4 5 8.5a5 5 0 1 1-10 0c0-2.1 2.2-5.4 5-8.5Z"
         fill="white"
-        fillOpacity="0.22"
+        fillOpacity="0.25"
       />
       <defs>
         <linearGradient id="dropletGrad" x1="8" y1="4" x2="26" y2="24" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#5eead4" />
-          <stop offset="1" stopColor="#0d9488" />
+          <stop stopColor="#6ee7b7" />
+          <stop offset="1" stopColor="#059669" />
         </linearGradient>
       </defs>
     </svg>
@@ -47,29 +47,22 @@ export function Layout() {
   const ctx = useMemo(() => ({ search }), [search]);
 
   return (
-    <div className="flex min-h-screen">
-      <aside className="relative flex w-64 shrink-0 flex-col border-r border-white/5 bg-[#0a0e17] text-slate-300 shadow-[8px_0_32px_-8px_rgba(0,0,0,0.35)]">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.35]"
-          style={{
-            backgroundImage:
-              "radial-gradient(ellipse 80% 50% at 50% -20%, rgba(45,212,191,0.15), transparent), radial-gradient(circle at 100% 100%, rgba(56,189,248,0.08), transparent 55%)",
-          }}
-        />
-        <div className="relative border-b border-white/5 px-5 py-7">
+    <div className="flex min-h-screen bg-[#F9FAFB]">
+      <aside className="flex w-64 shrink-0 flex-col border-r border-zinc-200/60 bg-white shadow-[4px_0_24px_-12px_rgba(0,0,0,0.06)]">
+        <div className="border-b border-zinc-100 px-5 py-7">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 ring-1 ring-emerald-100">
               <DropletIcon className="h-7 w-7" />
             </div>
             <div>
-              <div className="font-display text-lg font-semibold tracking-tight text-white">AquaLedger</div>
-              <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-teal-400/90">
-                Привозная вода
+              <div className="font-display text-lg tracking-tight text-zinc-900">AquaLedger</div>
+              <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-500">
+                Операционная панель
               </div>
             </div>
           </div>
         </div>
-        <nav className="relative flex max-h-[calc(100vh-12rem)] flex-col gap-0.5 overflow-y-auto p-3 pr-2">
+        <nav className="flex max-h-[calc(100dvh-12rem)] flex-col gap-0.5 overflow-y-auto p-3 pr-2">
           {nav.map((item) => (
             <NavLink
               key={item.to}
@@ -77,10 +70,10 @@ export function Layout() {
               end={"end" in item ? item.end : false}
               className={({ isActive }) =>
                 [
-                  "group relative rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200",
+                  "relative rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-200",
                   isActive
-                    ? "bg-white/[0.08] text-white shadow-inner shadow-black/20"
-                    : "text-slate-400 hover:bg-white/[0.04] hover:text-white",
+                    ? "bg-emerald-50 text-emerald-900"
+                    : "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900",
                 ].join(" ")
               }
             >
@@ -88,32 +81,30 @@ export function Layout() {
                 <>
                   {isActive ? (
                     <span
-                      className="absolute left-0 top-1/2 h-6 w-0.5 -translate-y-1/2 rounded-full bg-gradient-to-b from-teal-300 to-cyan-500 shadow-[0_0_12px_rgba(45,212,191,0.6)]"
+                      className="absolute left-0 top-1/2 h-7 w-1 -translate-y-1/2 rounded-full bg-emerald-500"
                       aria-hidden
                     />
                   ) : null}
-                  <span className={isActive ? "pl-2" : ""}>{item.label}</span>
+                  <span className={isActive ? "pl-2.5" : ""}>{item.label}</span>
                 </>
               )}
             </NavLink>
           ))}
         </nav>
-        <div className="relative mt-auto border-t border-white/5 p-4">
-          <p className="text-[11px] leading-relaxed text-slate-500">
-            Панель оператора · демо-данные
-          </p>
+        <div className="mt-auto border-t border-zinc-100 p-4">
+          <p className="text-[11px] leading-relaxed text-zinc-500">Панель оператора · демо-данные</p>
         </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-10 border-b border-slate-200/60 bg-white/75 px-6 py-4 backdrop-blur-xl">
+        <header className="sticky top-0 z-10 border-b border-zinc-200/60 bg-white/80 px-6 py-4 backdrop-blur-xl">
           <div className="flex flex-wrap items-center gap-4">
             <div className="relative min-w-[200px] flex-1">
               <label className="sr-only" htmlFor="global-search">
                 Поиск
               </label>
               <span
-                className="pointer-events-none absolute left-3.5 top-1/2 text-slate-400 -translate-y-1/2"
+                className="pointer-events-none absolute left-3.5 top-1/2 text-zinc-400 -translate-y-1/2"
                 aria-hidden
               >
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -130,12 +121,12 @@ export function Layout() {
                 placeholder="Поиск: сущность, ID, имя, адрес…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full max-w-xl rounded-xl border border-slate-200/90 bg-white/90 py-2.5 pl-10 pr-4 text-sm text-slate-800 shadow-sm outline-none transition-shadow placeholder:text-slate-400 focus:border-teal-400/60 focus:ring-2 focus:ring-teal-500/20"
+                className="w-full max-w-xl cursor-text rounded-2xl border border-zinc-200/90 bg-white py-2.5 pl-10 pr-4 text-sm text-zinc-900 shadow-sm outline-none transition-[box-shadow,border-color] duration-200 placeholder:text-zinc-400 focus:border-emerald-400/70 focus:ring-2 focus:ring-emerald-500/15"
               />
             </div>
           </div>
         </header>
-        <main className="flex-1 overflow-auto px-6 py-8 lg:px-10">
+        <main className="mx-auto w-full max-w-[1400px] flex-1 overflow-auto px-6 py-8 lg:px-10">
           <Outlet context={ctx} />
         </main>
       </div>

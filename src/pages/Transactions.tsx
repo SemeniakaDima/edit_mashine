@@ -20,7 +20,7 @@ const paymentOptions: { value: typeof ALL | PaymentMethod; label: string }[] = [
 ];
 
 const selectClass =
-  "rounded-xl border border-slate-200/90 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition-all focus:border-teal-400/60 focus:ring-2 focus:ring-teal-500/20";
+  "cursor-pointer rounded-2xl border border-zinc-200/90 bg-white px-3 py-2.5 text-sm text-zinc-800 shadow-sm outline-none transition-all duration-200 focus:border-emerald-400/70 focus:ring-2 focus:ring-emerald-500/15";
 
 export function Transactions() {
   const { search } = useOutletContext<LayoutOutletContext>();
@@ -57,7 +57,7 @@ export function Transactions() {
 
       <div className="surface-card flex flex-wrap gap-4 p-5 lg:gap-6">
         <div className="flex min-w-[160px] flex-col gap-1.5">
-          <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-500" htmlFor="f-machine">
+          <label className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500" htmlFor="f-machine">
             Автомат
           </label>
           <select
@@ -75,7 +75,7 @@ export function Transactions() {
           </select>
         </div>
         <div className="flex min-w-[180px] flex-col gap-1.5">
-          <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-500" htmlFor="f-pay">
+          <label className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500" htmlFor="f-pay">
             Оплата
           </label>
           <select
@@ -92,7 +92,7 @@ export function Transactions() {
           </select>
         </div>
         <div className="flex min-w-[160px] flex-col gap-1.5">
-          <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-500" htmlFor="f-period">
+          <label className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500" htmlFor="f-period">
             Период
           </label>
           <select
@@ -106,16 +106,16 @@ export function Transactions() {
             <option value="all">Всё время</option>
           </select>
         </div>
-        <div className="flex min-w-[200px] flex-1 flex-col justify-end text-sm text-slate-600">
+        <div className="flex min-w-[200px] flex-1 flex-col justify-end text-sm text-zinc-600">
           Показано:{" "}
-          <span className="font-semibold tabular-nums text-slate-900">{slice.length}</span> из{" "}
-          <span className="font-semibold tabular-nums text-slate-900">{filtered.length}</span>
+          <span className="font-semibold tabular-nums text-zinc-900">{slice.length}</span> из{" "}
+          <span className="font-semibold tabular-nums text-zinc-900">{filtered.length}</span>
         </div>
       </div>
 
       <div className="surface-table-wrap">
         <table className="w-full min-w-[920px] text-left text-sm">
-          <thead className="table-head text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <thead className="table-head text-xs font-semibold uppercase tracking-wider text-zinc-500">
             <tr>
               <th className="px-5 py-3.5">ID</th>
               <th className="px-5 py-3.5">Время</th>
@@ -126,27 +126,27 @@ export function Transactions() {
               <th className="px-5 py-3.5">Оплата</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 bg-white">
+          <tbody className="divide-y divide-zinc-100 bg-white">
             {slice.map((t) => {
               const m = machines.find((x) => x.id === t.machineId);
               const p = products.find((x) => x.id === t.productId);
               return (
-                <tr key={t.id} className="transition-colors hover:bg-slate-50/80">
-                  <td className="px-5 py-3.5 font-mono text-xs text-slate-500">{t.id}</td>
-                  <td className="px-5 py-3.5 text-slate-700">{formatDateTime(t.at)}</td>
-                  <td className="px-5 py-3.5 font-medium text-slate-900">{m?.name ?? t.machineId}</td>
-                  <td className="max-w-[120px] px-5 py-3.5 text-xs text-slate-600">{p?.name ?? t.productId}</td>
-                  <td className="px-5 py-3.5 tabular-nums text-slate-700">{t.liters}</td>
-                  <td className="px-5 py-3.5 text-right font-semibold tabular-nums text-slate-900">
+                <tr key={t.id} className="transition-colors hover:bg-zinc-50/90">
+                  <td className="px-5 py-3.5 font-mono text-xs text-zinc-500">{t.id}</td>
+                  <td className="px-5 py-3.5 text-zinc-700">{formatDateTime(t.at)}</td>
+                  <td className="px-5 py-3.5 font-medium text-zinc-900">{m?.name ?? t.machineId}</td>
+                  <td className="max-w-[120px] px-5 py-3.5 text-xs text-zinc-600">{p?.name ?? t.productId}</td>
+                  <td className="px-5 py-3.5 tabular-nums text-zinc-700">{t.liters}</td>
+                  <td className="px-5 py-3.5 text-right font-semibold tabular-nums text-zinc-900">
                     {formatRub(t.amount)}
                   </td>
-                  <td className="px-5 py-3.5 text-slate-700">
+                  <td className="px-5 py-3.5 text-zinc-700">
                     <span>{PAYMENT_LABELS[t.paymentMethod]}</span>
                     {t.clientCardMask ? (
-                      <span className="ml-1.5 text-xs text-slate-400">{t.clientCardMask}</span>
+                      <span className="ml-1.5 text-xs text-zinc-400">{t.clientCardMask}</span>
                     ) : null}
                     {t.qrProvider ? (
-                      <span className="ml-1.5 text-xs text-slate-400">{t.qrProvider}</span>
+                      <span className="ml-1.5 text-xs text-zinc-400">{t.qrProvider}</span>
                     ) : null}
                   </td>
                 </tr>
@@ -160,7 +160,7 @@ export function Transactions() {
         <button
           type="button"
           onClick={() => setVisible((v) => v + 25)}
-          className="rounded-xl bg-gradient-to-r from-teal-600 to-teal-500 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-teal-900/15 transition-all hover:from-teal-500 hover:to-teal-400 hover:shadow-teal-900/25"
+          className="cursor-pointer rounded-2xl bg-gradient-to-r from-emerald-700 to-emerald-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-emerald-900/15 transition-all duration-200 hover:from-emerald-600 hover:to-emerald-500 active:scale-[0.98]"
         >
           Показать ещё
         </button>

@@ -17,11 +17,11 @@ const details: Record<PaymentMethod, string> = {
 const order: PaymentMethod[] = ["bills", "coins", "client_card", "terminal", "qr"];
 
 const stepGradients = [
-  "from-teal-500 to-emerald-400",
-  "from-cyan-500 to-sky-400",
-  "from-indigo-500 to-violet-400",
-  "from-violet-500 to-fuchsia-400",
-  "from-orange-500 to-amber-400",
+  "from-emerald-900 to-emerald-700",
+  "from-emerald-700 to-emerald-500",
+  "from-emerald-600 to-teal-500",
+  "from-teal-700 to-emerald-400",
+  "from-emerald-800 to-emerald-600",
 ] as const;
 
 export function PaymentGuide() {
@@ -36,14 +36,14 @@ export function PaymentGuide() {
         {order.map((key, i) => (
           <li key={key} className="surface-card flex gap-5 p-6 lg:p-7">
             <div
-              className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-lg font-display font-semibold text-white shadow-lg shadow-slate-900/10 ${stepGradients[i]}`}
+              className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br text-lg font-display font-semibold text-white shadow-lg shadow-emerald-900/15 ${stepGradients[i]}`}
               aria-hidden
             >
               {i + 1}
             </div>
             <div className="min-w-0 flex-1">
-              <h2 className="font-display text-xl font-semibold text-slate-900">{PAYMENT_LABELS[key]}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{details[key]}</p>
+              <h2 className="font-display text-xl font-semibold text-zinc-900">{PAYMENT_LABELS[key]}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-500">{details[key]}</p>
             </div>
           </li>
         ))}
